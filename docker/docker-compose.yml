@@ -1,0 +1,65 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_admin_portal
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: admin_portal
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      retries: 10
+
+  migrations:
+    build: ../server
+    container_name: migrations_admin_portal
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: admin
+      DB_PASS: admin
+      DB_NAME: admin_portal
+    command: >
+      sh -c "
+        apk add --no-cache netcat-openbsd >/dev/null &&
+        until nc -z mysql 3306; do
+          echo '⏳ Waiting for MySQL...';
+          sleep 2;
+        done;
+        echo '✅ MySQL is up, running migrations...' &&
+        npx typeorm migration:run -d dist/config/data-source.js
+      "
+
+  server:
+    build: ../server
+    container_name: server_admin_portal
+    ports:
+      - "9000:9000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    environment:
+      PORT: 9000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: admin
+      DB_PASS: admin
+      DB_NAME: admin_portal
+      JWT_SECRET: supersecret
+      CORS_ORIGIN: http://localhost:3000
+    command: sh -c "ls -R dist && node dist/main.js"
+
+volumes:
+  mysql_data:

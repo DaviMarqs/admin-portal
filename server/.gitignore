@@ -1,0 +1,34 @@
+# dependencies
+/node_modules
+/ui/node_modules
+/server/node_modules
+
+# build
+/dist
+/server/dist
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# editor
+.vscode/
+.idea/
+
+# environment
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# docker
+docker/mysql_data/
+*.pid
+
+# misc
+.DS_Store
+Thumbs.db
