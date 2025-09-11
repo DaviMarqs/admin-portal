@@ -93,7 +93,7 @@ export class InitSchema1693400000000 implements MigrationInterface {
             isGenerated: true,
             generationStrategy: 'increment',
           },
-          { name: 'client_id', type: 'int', isNullable: false },
+          { name: 'clientId', type: 'int', isNullable: false },
           { name: 'street', type: 'varchar', length: '160' },
           { name: 'number', type: 'varchar', length: '20' },
           {
@@ -114,7 +114,7 @@ export class InitSchema1693400000000 implements MigrationInterface {
     await queryRunner.createForeignKey(
       'addresses',
       new TableForeignKey({
-        columnNames: ['client_id'],
+        columnNames: ['clientId'],
         referencedTableName: 'clients',
         referencedColumnNames: ['id'],
         onDelete: 'CASCADE',

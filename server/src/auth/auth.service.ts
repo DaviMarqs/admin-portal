@@ -12,7 +12,11 @@ export class AuthService {
 
   async login(email: string, password: string) {
     const user = await this.users.findByEmail(email);
-    if (!user || !(await bcrypt.compare(password, user.passwordHash)))
+    if (!user) {
+      throw new UnauthorizedException('User not found');
+    }
+
+    if (!(await bcrypt.compare(password, user.passwordHash)))
       throw new UnauthorizedException('Credenciais inválidas');
 
     const payload = { sub: user.id, email: user.email, name: user.name };

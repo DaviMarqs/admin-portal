@@ -18,6 +18,7 @@ async function bootstrap() {
     credentials: true,
   });
 
+
   const config = new DocumentBuilder()
     .setTitle('Portal Administrativo')
     .setDescription('API para gestão de clientes e usuários (autenticação JWT)')
