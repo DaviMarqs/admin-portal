@@ -70,7 +70,7 @@ npm run test
 🔄 Fluxo da aplicação
 Login
     O usuário acessa o portal e faz login com email e senha.
-        Admin inicial: admin@admin.com / admin123.
+        Admin inicial: admin@admin.com / admin123
 
 Dashboard
     Após o login, é redirecionado para o Dashboard.
