@@ -140,7 +140,7 @@ export default function DashboardPage() {
         message="Tem certeza que deseja excluir este cliente? Esta ação não pode ser desfeita."
         onConfirm={() => {
           if (clientIdToDelete !== null) {
-            handleDelete(clientIdToDelete);
+            removeClient(clientIdToDelete);
             setClientIdToDelete(null);
           }
           setOpen(false);
